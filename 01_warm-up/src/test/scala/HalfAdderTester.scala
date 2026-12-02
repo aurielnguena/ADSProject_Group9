@@ -13,23 +13,29 @@ import org.scalatest.flatspec.AnyFlatSpec
 
 /** 
   * Half adder tester
-  * Use the truth table from the exercise sheet to test all possible input combinations and the corresponding results exhaustively
+  * Exhaustive test: all 4 input combinations of table 1.
   */
 class HalfAdderTester extends AnyFlatSpec with ChiselScalatestTester {
 
   "HalfAdder" should "work" in {
     test(new HalfAdder).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
 
-          /*dut.io.a.poke(...)
-           *dut.io.b.poke(...)
-           *dut.io.ci.poke(...)
-           *dut.io.s.expect(...)
-           *dut.io.co.expect(...)
-           *...
-           *TODO: Insert your test cases
-           */
+      // truth table: (a, b, s, co)
+      val truthTable = Seq(
+        (0, 0, 0, 0),
+        (0, 1, 1, 0),
+        (1, 0, 1, 0),
+        (1, 1, 0, 1)
+      )
 
-        }
-    } 
+      for ((a, b, s, co) <- truthTable) {
+        dut.io.a.poke(a.U)
+        dut.io.b.poke(b.U)
+        // combinational: no clock step needed before checking the outputs
+        dut.io.s.expect(s.U)
+        dut.io.co.expect(co.U)
+        dut.clock.step(1)   // only so that each case is visible in the waveform
+      }
+    }
+  } 
 }
-
