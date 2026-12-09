@@ -1,0 +1,14 @@
+Waveforms des tests 5 a 8 du diviseur dans Vivado (tache 2.4)
+
+rtl_bug/   Verilog genere depuis le code d'ORIGINE (avec les bugs)
+rtl_fix/   Verilog genere depuis le code CORRIGE
+tb/        bancs de test SystemVerilog qui rejouent les tests 5, 6, 7, 8 de sint_divider_tb.scala
+sim_wave.tcl  script qui compile et ouvre la waveform dans Vivado
+
+Dans la console Tcl de Vivado :
+  cd C:/ads/vivado_waves
+  set test 5
+  set version bug
+  source ./sim_wave.tcl
+
+La console de simulation affiche aussi "TEST 5 FAIL ..." (bug) ou "TEST 5 PASS ..." (fix).
