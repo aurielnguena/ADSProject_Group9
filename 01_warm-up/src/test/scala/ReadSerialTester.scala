@@ -11,20 +11,26 @@ import chiseltest._
 import org.scalatest.flatspec.AnyFlatSpec
 
 
-/** 
-  * read serial tester
+/**
+  * Testeur du récepteur série (ReadSerial)
   *
-  * Helper functions keep the tests readable:
-  *   idle(n)        : keep the line high for n cycles, valid must stay 0
-  *   sendByte(x)    : start bit '0' + 8 data bits (MSB first), valid must stay 0
-  *                    during the whole transmission
-  *   checkValid(x)  : in the cycle right after the last data bit, valid = 1 and
-  *                    data = x. This cycle is also consumed: rxd is driven with
-  *                    nextBit (1 = idle, 0 = start bit of the next byte)
+  * Fonctions d'aide :
+  *   start(dut)     : met reset_n = 1 (pas de reset) au début de chaque test
+  *   idle(n)        : ligne au repos (rxd = 1) pendant n cycles, valid doit rester 0
+  *   sendByte(x)    : bit de départ '0' + 8 bits de données (MSB en premier),
+  *                    valid doit rester 0 pendant toute la transmission
+  *   checkValid(x)  : au cycle juste après le dernier bit, valid = 1 et data = x.
+  *                    Pendant ce cycle rxd = nextBit (1 = repos, 0 = bit de départ suivant)
+  *   doReset(n)     : met reset_n = 0 pendant n cycles, valid doit être 0
   */
 class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
 
-  // sends one bit and advances one clock cycle
+  def start(dut: ReadSerial): Unit = {
+    dut.io.reset_n.poke(1.U)              // 1 = pas de reset
+    dut.io.rxd.poke(1.U)
+  }
+
+  // envoie un bit et avance d'un cycle d'horloge
   def sendBit(dut: ReadSerial, bit: Int): Unit = {
     dut.io.rxd.poke(bit.U)
     dut.clock.step(1)
@@ -38,15 +44,15 @@ class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
     }
   }
 
-  // (start bit +) 8 data bits, MSB first; valid must stay low meanwhile
+  // (bit de départ +) 8 bits de données, MSB en premier ; valid reste à 0
   def sendByte(dut: ReadSerial, byte: Int, withStart: Boolean = true): Unit = {
     if (withStart) {
       dut.io.valid.expect(false.B)
-      sendBit(dut, 0)                     // start bit
+      sendBit(dut, 0)                     // bit de départ
     }
     for (i <- 7 to 0 by -1) {
       dut.io.valid.expect(false.B)
-      sendBit(dut, (byte >> i) & 1)       // data bit i
+      sendBit(dut, (byte >> i) & 1)       // bit de données i
     }
   }
 
@@ -57,23 +63,36 @@ class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
     dut.clock.step(1)
   }
 
+  // reset_n = 0 pendant 'cycles' cycles (rxd = rxdDuringReset), puis reset_n = 1
+  def doReset(dut: ReadSerial, cycles: Int = 1, rxdDuringReset: Int = 1): Unit = {
+    dut.io.reset_n.poke(0.U)
+    dut.io.rxd.poke(rxdDuringReset.U)
+    for (_ <- 0 until cycles) {
+      dut.io.valid.expect(false.B)        // valid = 0 pendant le reset
+      dut.clock.step(1)
+    }
+    dut.io.reset_n.poke(1.U)
+  }
+
   "ReadSerial" should "receive a single byte" in {
     test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
       idle(dut, 3)
       sendByte(dut, 0xA5)          // 1010_0101
       checkValid(dut, 0xA5)
-      idle(dut, 4)                 // valid was high for only one cycle
+      idle(dut, 4)                 // valid n'est resté à 1 qu'un seul cycle
     }
   }
 
   it should "receive the edge values 0x00 and 0xFF" in {
     test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
       idle(dut, 2)
-      // 0x00: the data bits look like start bits, must not restart the transmission
+      // 0x00 : les bits de données ressemblent à des bits de départ
       sendByte(dut, 0x00)
       checkValid(dut, 0x00)
       idle(dut, 2)
-      // 0xFF: the data bits look like an idle line
+      // 0xFF : les bits de données ressemblent à une ligne au repos
       sendByte(dut, 0xFF)
       checkValid(dut, 0xFF)
       idle(dut, 2)
@@ -82,45 +101,87 @@ class ReadSerialTester extends AnyFlatSpec with ChiselScalatestTester {
 
   it should "receive back-to-back bytes without idle in between" in {
     test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
       idle(dut, 2)
       sendByte(dut, 0x3C)
-      // the next start bit is sent in the same cycle in which valid is high
-      checkValid(dut, 0x3C, nextBit = 0)    // start bit of the 2nd byte
+      // le bit de départ suivant arrive dans le même cycle où valid = 1
+      checkValid(dut, 0x3C, nextBit = 0)
       sendByte(dut, 0x81, withStart = false)
-      checkValid(dut, 0x81, nextBit = 0)    // and a 3rd one right away
+      checkValid(dut, 0x81, nextBit = 0)
       sendByte(dut, 0x7E, withStart = false)
       checkValid(dut, 0x7E)
       idle(dut, 2)
     }
   }
 
-  it should "abort a transmission on reset" in {
+  it should "abort a transmission when reset_n = 0" in {
     test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
       idle(dut, 2)
-      // start a transmission and send only 4 data bits
+      // début de transmission : bit de départ + seulement 4 bits de données
       sendBit(dut, 0)
       sendBit(dut, 1); sendBit(dut, 1); sendBit(dut, 0); sendBit(dut, 1)
 
-      // reset for one cycle
-      dut.reset.poke(true.B)
-      dut.io.rxd.poke(1.U)
-      dut.clock.step(1)
-      dut.reset.poke(false.B)
-      dut.io.valid.expect(false.B)
+      doReset(dut, 1)              // reset pendant 1 cycle
 
-      // the remaining bits of the aborted transmission arrive while the line
-      // is idle-high: nothing may be received
-      idle(dut, 6)
+      // les bits restants n'arrivent pas (ligne au repos) : rien ne doit être reçu
+      idle(dut, 10)
 
-      // a complete new transmission works normally
+      // une nouvelle transmission complète fonctionne normalement
       sendByte(dut, 0x5A)
       checkValid(dut, 0x5A)
       idle(dut, 2)
     }
   }
 
+  it should "not finish the old byte after a reset, even if bits keep coming" in {
+    test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
+      idle(dut, 2)
+      // bit de départ + 5 bits de données de 0xFF
+      sendBit(dut, 0)
+      for (_ <- 0 until 5) sendBit(dut, 1)
+
+      doReset(dut, 1)
+
+      // les 3 derniers '1' arrivent quand même : c'est une ligne au repos
+      // pour le récepteur, donc valid doit rester 0
+      idle(dut, 3)
+      idle(dut, 8)
+    }
+  }
+
+  it should "force valid to 0 if reset_n = 0 in the cycle where valid would be 1" in {
+    test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
+      idle(dut, 2)
+      sendByte(dut, 0xC3)
+      // ce cycle-ci, valid serait à 1, mais reset_n = 0 -> valid = 0
+      doReset(dut, 1)
+      idle(dut, 3)
+      sendByte(dut, 0xC3)
+      checkValid(dut, 0xC3)
+      idle(dut, 2)
+    }
+  }
+
+  it should "ignore rxd while reset_n = 0 (long reset)" in {
+    test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
+      idle(dut, 2)
+      // reset pendant 12 cycles alors que rxd = 0 (ressemble à des bits de départ)
+      doReset(dut, 12, rxdDuringReset = 0)
+      // après le reset, la ligne est au repos : rien ne doit être reçu
+      idle(dut, 12)
+      sendByte(dut, 0x96)
+      checkValid(dut, 0x96)
+      idle(dut, 2)
+    }
+  }
+
   it should "receive many random bytes with random idle gaps" in {
     test(new ReadSerial).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+      start(dut)
       val rnd = new scala.util.Random(42)
       idle(dut, 1)
       for (_ <- 0 until 50) {
