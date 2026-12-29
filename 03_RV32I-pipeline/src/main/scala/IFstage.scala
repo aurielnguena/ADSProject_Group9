@@ -41,9 +41,22 @@ import chisel3.util.experimental.loadMemoryFromFile
 
 class IF (BinaryFile: String) extends Module {
   val io = IO(new Bundle {
-    // ToDo: Add I/O ports
+    val instr = Output(UInt(32.W))   // instruction lue, envoyee a la IF-Barrier
   })
 
-//ToDo: Add your implementation according to the specification above here 
-  
+  // Memoire d'instructions : 4096 mots de 32 bits, lecture combinatoire.
+  // Son contenu est charge depuis le fichier HEX (une instruction par ligne).
+  val IMem = Mem(4096, UInt(32.W))
+  loadMemoryFromFile(IMem, BinaryFile)
+
+  // Compteur de programme : adresse (en octets) de l'instruction actuelle
+  val PC = RegInit(0.U(32.W))
+
+  // Une instruction fait 4 octets, mais IMem est numerotee par mots :
+  // numero du mot = PC / 4, donc on enleve les 2 bits de poids faible.
+  // 4096 mots = 12 bits d'adresse, donc on prend les bits 13 a 2.
+  io.instr := IMem(PC(13, 2))
+
+  // Pas de branchements dans ce coeur : on passe toujours a l'instruction suivante
+  PC := PC + 4.U
 }

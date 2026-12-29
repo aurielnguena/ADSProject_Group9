@@ -58,9 +58,67 @@ import uopc._
 
 class PipelinedRV32Icore (BinaryFile: String) extends Module {
   val io = IO(new Bundle {
-    //ToDo: Add I/O ports
+    val check_res = Output(UInt(32.W))   // resultat de l'instruction terminee
+    val exception = Output(Bool())       // 1 = cette instruction etait invalide
   })
 
-//ToDo: Add your implementation according to the specification above here 
+  // Les 5 etages (logique combinatoire, plus le PC dans IF)
+  val IF  = Module(new IF(BinaryFile))
+  val ID  = Module(new ID)
+  val EX  = Module(new EX)
+  val MEM = Module(new MEM)   // vide pour l'instant : pas de load/store
+  val WB  = Module(new WB)
+
+  // Les registres de pipeline places apres chaque etage
+  val IFBarrier  = Module(new IFBarrier)
+  val IDBarrier  = Module(new IDBarrier)
+  val EXBarrier  = Module(new EXBarrier)
+  val MEMBarrier = Module(new MEMBarrier)
+  val WBBarrier  = Module(new WBBarrier)
+
+  // Banc de registres : lu par ID, ecrit par WB
+  val regFile = Module(new regFile)
+
+  // IF -> ID
+  IFBarrier.io.inInstr := IF.io.instr
+  ID.io.instr          := IFBarrier.io.outInstr
+
+  // ID <-> banc de registres (2 ports de lecture)
+  regFile.io.req_1    := ID.io.regFileReq_A
+  ID.io.regFileResp_A := regFile.io.resp_1
+  regFile.io.req_2    := ID.io.regFileReq_B
+  ID.io.regFileResp_B := regFile.io.resp_2
+
+  // ID -> EX
+  IDBarrier.io.inUOP         := ID.io.uop
+  IDBarrier.io.inRD          := ID.io.rd
+  IDBarrier.io.inOperandA    := ID.io.operandA
+  IDBarrier.io.inOperandB    := ID.io.operandB
+  IDBarrier.io.inXcptInvalid := ID.io.XcptInvalid
+  EX.io.uop                  := IDBarrier.io.outUOP
+  EX.io.operandA             := IDBarrier.io.outOperandA
+  EX.io.operandB             := IDBarrier.io.outOperandB
+  EX.io.inXcptInvalid        := IDBarrier.io.outXcptInvalid
+
+  // EX -> MEM (rd ne passe pas par l'ALU, il va directement a la barriere suivante)
+  EXBarrier.io.inAluResult   := EX.io.aluResult
+  EXBarrier.io.inRD          := IDBarrier.io.outRD
+  EXBarrier.io.inXcptInvalid := EX.io.exception
+
+  // MEM -> WB (l'etage MEM est vide, donc on relie les deux barrieres directement)
+  MEMBarrier.io.inAluResult := EXBarrier.io.outAluResult
+  MEMBarrier.io.inRD        := EXBarrier.io.outRD
+  MEMBarrier.io.inException := EXBarrier.io.outXcptInvalid
+  WB.io.aluResult           := MEMBarrier.io.outAluResult
+  WB.io.rd                  := MEMBarrier.io.outRD
+
+  // WB -> banc de registres (port d'ecriture)
+  regFile.io.req_3 := WB.io.regFileReq
+
+  // WB -> sorties du coeur
+  WBBarrier.io.inCheckRes    := WB.io.check_res
+  WBBarrier.io.inXcptInvalid := MEMBarrier.io.outException
+  io.check_res               := WBBarrier.io.outCheckRes
+  io.exception               := WBBarrier.io.outXcptInvalid 
 
 }

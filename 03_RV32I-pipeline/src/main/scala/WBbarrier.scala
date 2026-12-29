@@ -32,4 +32,22 @@ import chisel3._
 // WB-Barrier
 // -----------------------------------------
 
-//ToDo: Add your implementation according to the specification above here 
+class WBBarrier extends Module {
+  val io = IO(new Bundle {
+    val inCheckRes     = Input(UInt(32.W))
+    val inXcptInvalid  = Input(Bool())
+    val outCheckRes    = Output(UInt(32.W))
+    val outXcptInvalid = Output(Bool())
+  })
+
+  // Dernier registre : le resultat et l'exception d'une instruction sortent
+  // dans le meme cycle, 5 cycles apres la lecture de l'instruction.
+  val check_res = RegInit(0.U(32.W))
+  val isInvalid = RegInit(false.B)
+
+  check_res := io.inCheckRes
+  isInvalid := io.inXcptInvalid
+
+  io.outCheckRes    := check_res
+  io.outXcptInvalid := isInvalid
+}

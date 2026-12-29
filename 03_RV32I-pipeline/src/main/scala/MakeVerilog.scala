@@ -14,5 +14,6 @@ import PipelinedRV32I._
 
 
 object Verilog_Gen extends App {
-  emitVerilog(new PipelinedRV32I("src/test/programs/BinaryFile"), Array("--target-dir", "generated-src"))
+  // Correction : le fichier fourni s'appelle BinaryFile_pipelined, pas BinaryFile
+  emitVerilog(new PipelinedRV32I("src/test/programs/BinaryFile_pipelined"), Array("--target-dir", "generated-src"))
 }

@@ -36,22 +36,42 @@ Functionality:
 // -----------------------------------------
 
 class regFileReadReq extends Bundle {
-    //ToDo: implement bundle for read request
+    val addr = UInt(5.W)      // numero du registre a lire (0 a 31, donc 5 bits)
 }
 
 class regFileReadResp extends Bundle {
-    //ToDo: implement bundle for read response
+    val data = UInt(32.W)     // valeur lue
 }
 
 class regFileWriteReq extends Bundle {
-    //ToDo: implement bundle for write request
+    val addr  = UInt(5.W)     // numero du registre a ecrire
+    val data  = UInt(32.W)    // valeur a ecrire
+    val wr_en = Bool()        // 1 = ecrire, 0 = ne rien faire
 }
 
 class regFile extends Module {
   val io = IO(new Bundle {
-    //ToDo: Add I/O ports 
-})
+    val req_1  = Input(new regFileReadReq)     // port de lecture 1 (rs1)
+    val resp_1 = Output(new regFileReadResp)
+    val req_2  = Input(new regFileReadReq)     // port de lecture 2 (rs2)
+    val resp_2 = Output(new regFileReadResp)
+    val req_3  = Input(new regFileWriteReq)    // port d'ecriture (rd)
+  })
 
-//ToDo: Add your implementation according to the specification above here 
+  // 32 registres de 32 bits, tous a 0 apres le reset
+  val regFile = RegInit(VecInit(Seq.fill(32)(0.U(32.W))))
+
+  // Ecriture synchrone : la valeur est prise au front montant de l'horloge.
+  // x0 doit toujours valoir 0, donc on ignore les ecritures vers l'adresse 0.
+  when(io.req_3.wr_en && io.req_3.addr =/= 0.U) {
+    regFile(io.req_3.addr) := io.req_3.data
+  }
+
+  // Lecture combinatoire : la valeur sort dans le meme cycle que l'adresse.
+  // Si on lit et ecrit le meme registre dans le meme cycle, on lit encore
+  // l'ANCIENNE valeur. C'est pourquoi il faut 3 NOP entre une instruction
+  // qui ecrit un registre et une instruction qui le lit.
+  io.resp_1.data := regFile(io.req_1.addr)
+  io.resp_2.data := regFile(io.req_2.addr) 
 
 }

@@ -39,4 +39,37 @@ import uopc._
 // ID-Barrier
 // -----------------------------------------
 
-//ToDo: Add your implementation according to the specification above here 
+class IDBarrier extends Module {
+  val io = IO(new Bundle {
+    val inUOP          = Input(uopc())
+    val inRD           = Input(UInt(5.W))
+    val inOperandA     = Input(UInt(32.W))
+    val inOperandB     = Input(UInt(32.W))
+    val inXcptInvalid  = Input(Bool())
+    val outUOP         = Output(uopc())
+    val outRD          = Output(UInt(5.W))
+    val outOperandA    = Output(UInt(32.W))
+    val outOperandB    = Output(UInt(32.W))
+    val outXcptInvalid = Output(Bool())
+  })
+
+  // Registres de pipeline. rd et le flag d'exception avancent avec
+  // l'instruction : sinon WB utiliserait le rd d'une autre instruction.
+  val uop         = RegInit(uopc.NOP)
+  val rd          = RegInit(0.U(5.W))
+  val operandA    = RegInit(0.U(32.W))
+  val operandB    = RegInit(0.U(32.W))
+  val xcptInvalid = RegInit(false.B)
+
+  uop         := io.inUOP
+  rd          := io.inRD
+  operandA    := io.inOperandA
+  operandB    := io.inOperandB
+  xcptInvalid := io.inXcptInvalid
+
+  io.outUOP         := uop
+  io.outRD          := rd
+  io.outOperandA    := operandA
+  io.outOperandB    := operandB
+  io.outXcptInvalid := xcptInvalid
+}

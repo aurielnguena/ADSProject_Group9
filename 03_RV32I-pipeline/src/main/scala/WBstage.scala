@@ -40,4 +40,19 @@ import chisel3._
 // Writeback Stage
 // -----------------------------------------
 
-//ToDo: Add your implementation according to the specification above here 
+class WB extends Module {
+  val io = IO(new Bundle {
+    val aluResult  = Input(UInt(32.W))
+    val rd         = Input(UInt(5.W))
+    val regFileReq = Output(new regFileWriteReq)   // vers le port d'ecriture du banc de registres
+    val check_res  = Output(UInt(32.W))            // resultat visible par le testbench
+  })
+
+  // Toutes les instructions de type R et I ecrivent un resultat, donc wr_en = 1.
+  // Pour une instruction invalide, l'etage ID a mis rd a 0 : rien n'est modifie.
+  io.regFileReq.addr  := io.rd
+  io.regFileReq.data  := io.aluResult
+  io.regFileReq.wr_en := true.B
+
+  io.check_res := io.aluResult
+}

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 830" width="1650" height="830" font-family="Arial, Helvetica, sans-serif"><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#222"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c62828"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1565c0"/></marker></defs><rect width="1650" height="830" fill="#fff"/><text x="40" y="38" font-size="22" font-weight="bold" fill="#222">Coeur RV32I à 5 étages, avec la résolution des hazards (Task 3.4)</text><rect x="40" y="62" width="222" height="30" fill="#eceff1"/>
+<text x="151.0" y="83" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">IF</text>
+<rect x="308" y="62" width="374" height="30" fill="#eceff1"/>
+<text x="495.0" y="83" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">ID</text>
+<rect x="728" y="62" width="334" height="30" fill="#eceff1"/>
+<text x="895.0" y="83" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">EX</text>
+<rect x="1108" y="62" width="154" height="30" fill="#eceff1"/>
+<text x="1185.0" y="83" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">MEM</text>
+<rect x="1308" y="62" width="174" height="30" fill="#eceff1"/>
+<text x="1395.0" y="83" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">WB</text>
+<rect x="270" y="110" width="30" height="410" fill="#cfd8dc" stroke="#222" stroke-width="2"/>
+<text transform="translate(290,440) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">IF-Barrier</text>
+<rect x="690" y="110" width="30" height="410" fill="#cfd8dc" stroke="#222" stroke-width="2"/>
+<text transform="translate(710,440) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">ID-Barrier</text>
+<rect x="1070" y="110" width="30" height="410" fill="#cfd8dc" stroke="#222" stroke-width="2"/>
+<text transform="translate(1090,440) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">EX-Barrier</text>
+<rect x="1270" y="110" width="30" height="410" fill="#cfd8dc" stroke="#222" stroke-width="2"/>
+<text transform="translate(1290,440) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">MEM-Barrier</text>
+<rect x="1490" y="110" width="30" height="410" fill="#cfd8dc" stroke="#222" stroke-width="2"/>
+<text transform="translate(1510,440) rotate(-90)" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">WB-Barrier</text>
+<rect x="60" y="250" width="60" height="70" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="90.0" y="289.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">PC</text>
+<rect x="160" y="215" width="95" height="140" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="207.5" y="280.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">IMem</text>
+<text x="207.5" y="298.9" fill="#222" font-size="14" text-anchor="middle" >4096 x 32</text>
+<rect x="75" y="140" width="70" height="40" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="110.0" y="164.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">+ 4</text>
+<polyline points="120,285 160,285" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<circle cx="135" cy="285" r="4" fill="#222"/>
+<polyline points="135,285 135,180" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="75,160 48,160 48,285 60,285" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="255,285 270,285" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="300,285 320,285" fill="none" stroke="#222" stroke-width="2"  />
+<polyline points="320,170 320,462" fill="none" stroke="#222" stroke-width="2"  />
+<circle cx="320" cy="285" r="4" fill="#222"/>
+<rect x="350" y="130" width="130" height="80" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="415.0" y="157.55" fill="#222" font-size="13" text-anchor="middle" font-weight="bold">Décodeur</text>
+<text x="415.0" y="174.55" fill="#222" font-size="13" text-anchor="middle" >opcode, funct3</text>
+<text x="415.0" y="191.55" fill="#222" font-size="13" text-anchor="middle" >funct7</text>
+<polyline points="320,170 350,170" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<rect x="400" y="255" width="160" height="155" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="480.0" y="311.55" fill="#222" font-size="13" text-anchor="middle" font-weight="bold">Registres</text>
+<text x="480.0" y="328.55" fill="#222" font-size="13" text-anchor="middle" >32 x 32 bits</text>
+<text x="480.0" y="345.55" fill="#222" font-size="13" text-anchor="middle" >2 lectures (rs1, rs2)</text>
+<text x="480.0" y="362.55" fill="#222" font-size="13" text-anchor="middle" >1 écriture (rd)</text>
+<text x="480" y="400" fill="#c62828" font-size="12" text-anchor="middle" font-weight="bold">+ lecture = écriture</text>
+<polyline points="320,290 400,290" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="345" y="283" fill="#222" font-size="13" text-anchor="start" >rs1</text>
+<polyline points="320,360 400,360" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="345" y="353" fill="#222" font-size="13" text-anchor="start" >rs2</text>
+<rect x="350" y="440" width="110" height="42" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="405.0" y="457.2" fill="#222" font-size="12" text-anchor="middle" font-weight="bold">Immédiat</text>
+<text x="405.0" y="473.2" fill="#222" font-size="12" text-anchor="middle" >signe étendu</text>
+<polyline points="320,462 350,462" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="480,150 690,150" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="560" y="143" fill="#222" font-size="13" text-anchor="start" >uop</text>
+<polyline points="480,190 690,190" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="560" y="183" fill="#222" font-size="13" text-anchor="start" >rd, exception</text>
+<polyline points="560,290 690,290" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="585" y="283" fill="#222" font-size="13" text-anchor="start" >operandA</text>
+<rect x="620" y="342" width="24" height="86" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="632.0" y="389.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold"></text>
+<text x="632" y="390" fill="#222" font-size="13" text-anchor="middle" font-weight="bold">M</text>
+<polyline points="560,360 620,360" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="460,462 590,462 590,410 620,410" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="644,385 690,385" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="598" y="335" fill="#222" font-size="13" text-anchor="start" >operandB</text>
+<polyline points="320,462 320,502 690,502" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<circle cx="320" cy="462" r="4" fill="#c62828"/>
+<text x="520" y="496" fill="#c62828" font-size="13" text-anchor="start" >numéros rs1, rs2</text>
+<rect x="765" y="130" width="125" height="40" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="827.5" y="154.55" fill="#222" font-size="13" text-anchor="middle" font-weight="bold">uop → ALUOp</text>
+<polyline points="720,150 765,150" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="890,150 935,150 935,285" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="720,190 1070,190" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="965" y="183" fill="#222" font-size="13" text-anchor="start" >rd, exception</text>
+<rect x="800" y="250" width="25" height="80" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2" />
+<text x="812.5" y="294.9" fill="#c62828" font-size="14" text-anchor="middle" font-weight="bold"></text>
+<text x="812.5" y="295" fill="#c62828" font-size="13" text-anchor="middle" font-weight="bold">M</text>
+<rect x="800" y="345" width="25" height="80" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2" />
+<text x="812.5" y="389.9" fill="#c62828" font-size="14" text-anchor="middle" font-weight="bold"></text>
+<text x="812.5" y="390" fill="#c62828" font-size="13" text-anchor="middle" font-weight="bold">M</text>
+<polyline points="720,290 800,290" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="720,385 800,385" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polygon points="885,265 985,300 985,376 885,412 885,352 900,338 885,324" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="942" y="344" fill="#222" font-size="16" text-anchor="middle" font-weight="bold">ALU</text>
+<polyline points="825,290 885,290" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="825,385 885,385" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="985,338 1070,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="995" y="331" fill="#222" font-size="13" text-anchor="start" >aluResult</text>
+<rect x="1135" y="300" width="90" height="76" rx="4" fill="#fff" stroke="#222" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="1180.0" y="333.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">MEM</text>
+<text x="1180.0" y="351.9" fill="#222" font-size="14" text-anchor="middle" >(vide)</text>
+<polyline points="1100,338 1135,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="1225,338 1270,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="1100,190 1270,190" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="1130" y="183" fill="#222" font-size="13" text-anchor="start" >rd, exception</text>
+<rect x="1350" y="300" width="95" height="76" rx="4" fill="#fff" stroke="#222" stroke-width="2" />
+<text x="1397.5" y="333.9" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">WB</text>
+<text x="1397.5" y="351.9" fill="#222" font-size="14" text-anchor="middle" >wr_en = 1</text>
+<polyline points="1300,338 1350,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="1300,190 1397,190 1397,300" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="1345" y="183" fill="#222" font-size="13" text-anchor="start" >rd</text>
+<polyline points="1300,140 1490,140" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="1370" y="133" fill="#222" font-size="13" text-anchor="start" >exception</text>
+<polyline points="1445,338 1490,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<polyline points="1520,140 1560,140" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="1565" y="145" fill="#222" font-size="13" text-anchor="start" >exception</text>
+<polyline points="1520,338 1560,338" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="1565" y="343" fill="#222" font-size="13" text-anchor="start" >check_res</text>
+<polyline points="1397,376 1397,580 480,580 480,410" fill="none" stroke="#222" stroke-width="2" marker-end="url(#k)" />
+<text x="500" y="574" fill="#222" font-size="13" text-anchor="start" >écriture : rd, résultat, wr_en</text>
+<circle cx="1115" cy="338" r="4" fill="#c62828"/>
+<polyline points="1115,338 1115,535 745,535 745,265 800,265" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<circle cx="745" cy="360" r="4" fill="#c62828"/>
+<polyline points="745,360 800,360" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<circle cx="1318" cy="338" r="4" fill="#c62828"/>
+<polyline points="1318,338 1318,556 772,556 772,315 800,315" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<circle cx="772" cy="410" r="4" fill="#c62828"/>
+<polyline points="772,410 800,410" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<text x="880" y="529" fill="#c62828" font-size="13" text-anchor="start" >résultat de MEM</text>
+<text x="1130" y="550" fill="#c62828" font-size="13" text-anchor="start" >résultat de WB</text>
+<rect x="800" y="640" width="240" height="70" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="2" />
+<text x="920.0" y="670.9" fill="#c62828" font-size="14" text-anchor="middle" font-weight="bold">Forwarding Unit</text>
+<text x="920.0" y="688.9" fill="#c62828" font-size="14" text-anchor="middle" >compare rs1/rs2 avec rd</text>
+<polyline points="720,502 734,502 734,675 800,675" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<text x="742" y="640" fill="#c62828" font-size="13" text-anchor="start" >rs1_EX</text>
+<text x="742" y="657" fill="#c62828" font-size="13" text-anchor="start" >rs2_EX</text>
+<circle cx="1245" cy="190" r="4" fill="#c62828"/>
+<polyline points="1245,190 1245,660 1040,660" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<text x="1060" y="653" fill="#c62828" font-size="13" text-anchor="start" >rd_MEM, wrEn_MEM</text>
+<circle cx="1334" cy="190" r="4" fill="#c62828"/>
+<polyline points="1334,190 1334,692 1040,692" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<text x="1060" y="685" fill="#c62828" font-size="13" text-anchor="start" >rd_WB, wrEn_WB</text>
+<polyline points="812,640 812,425" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<polyline points="850,640 850,337 812,337 812,330" fill="none" stroke="#c62828" stroke-width="2" marker-end="url(#r)" />
+<text x="858" y="625" fill="#c62828" font-size="13" text-anchor="start" >forwardA, forwardB</text>
+<rect x="330" y="640" width="250" height="70" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="455.0" y="670.9" fill="#1565c0" font-size="14" text-anchor="middle" font-weight="bold">Hazard Detection Unit</text>
+<text x="455.0" y="688.9" fill="#1565c0" font-size="14" text-anchor="middle" >utile seulement avec des loads</text>
+<polyline points="330,660 285,660 285,520" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#b)" stroke-dasharray="7 4"/>
+<polyline points="330,692 90,692 90,320" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#b)" stroke-dasharray="7 4"/>
+<polyline points="580,692 705,692 705,520" fill="none" stroke="#1565c0" stroke-width="2" marker-end="url(#b)" stroke-dasharray="7 4"/>
+<text x="100" y="685" fill="#1565c0" font-size="13" text-anchor="start" >stall : PC et IF-Barrier attendent</text>
+<text x="590" y="710" fill="#1565c0" font-size="13" text-anchor="start" >bulle (NOP)</text>
+<rect x="40" y="743" width="24" height="14" fill="#222"/>
+<text x="74" y="755" fill="#222" font-size="14" text-anchor="start" >Noir : le coeur réalisé dans l’Assignment 03</text>
+<rect x="40" y="769" width="24" height="14" fill="#c62828"/>
+<text x="74" y="781" fill="#c62828" font-size="14" text-anchor="start" >Rouge : à ajouter pour résoudre les hazards RAW. Priorité à MEM (valeur la plus récente), puis WB, sinon la valeur lue en ID. Jamais de forwarding si rd = x0.</text>
+<rect x="40" y="795" width="24" height="14" fill="#1565c0"/>
+<text x="74" y="807" fill="#1565c0" font-size="14" text-anchor="start" >Bleu pointillé : à ajouter plus tard. Un LW suivi tout de suite d’une instruction qui lit son résultat demande 1 cycle d’attente, car la donnée n’existe qu’en MEM.</text></svg>

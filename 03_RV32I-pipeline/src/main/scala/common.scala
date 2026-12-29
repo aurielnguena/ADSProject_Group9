@@ -27,4 +27,14 @@ import chisel3.experimental.ChiselEnum
 // Global Definitions and Data Types
 // -----------------------------------------
 
-//ToDo: Add your implementation according to the specification above here 
+// uopc : la liste des instructions que notre coeur sait executer.
+// L'etage ID choisit une de ces valeurs, l'etage EX la traduit ensuite en
+// operation de l'ALU. Dans une waveform on voit le numero (ADD = 0, SUB = 1, ...).
+object uopc extends ChiselEnum {
+  // Type R : les deux operandes viennent des registres rs1 et rs2
+  val ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND = Value
+  // Type I : le deuxieme operande est un immediat contenu dans l'instruction
+  val ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI, SRAI = Value
+  // NOP : valeur par defaut, utilisee aussi pour une instruction invalide
+  val NOP = Value
+}
